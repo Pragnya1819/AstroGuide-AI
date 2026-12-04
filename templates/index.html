@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroGuide AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2>☾ AstroGuide AI</h2>
+            <p class="tagline">Your Cosmic Companion</p>
+
+            <button class="new-chat" onclick="newChat()">+ New Chat</button>
+
+            <div class="side-menu">
+                <p>MENU</p>
+                <button onclick="newChat()">💬 AI Chat</button>
+                <button onclick="startChart()">🌟 Birth Chart</button>
+            </div>
+
+            <div class="agent-status">
+                <p>YOUR AI AGENTS</p>
+                <div>🪐 Birth Chart Agent <span>●</span></div>
+                <div>✨ Interpretation Agent <span>●</span></div>
+                <div>💬 Chat Agent <span>●</span></div>
+            </div>
+
+            <div class="sidebar-bottom">
+                Traditional Vedic Astrology<br>
+                <small>Powered by AstroGuide AI</small>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header>
+                <div>
+                    <h3>Astrology Assistant</h3>
+                    <p>Ask anything about your cosmic journey</p>
+                </div>
+                <div class="online">● Online</div>
+            </header>
+
+            <section class="welcome" id="welcome">
+                <div class="star">✧</div>
+                <h1>Welcome to AstroGuide AI</h1>
+                <p>Your personal Vedic Astrology Assistant.<br>
+                Ask questions and explore the wisdom of astrology.</p>
+
+                <div class="suggestions">
+                    <button onclick="suggestQuestion('What is Vedic Astrology?')">
+                        What is Vedic Astrology?
+                    </button>
+                    <button onclick="suggestQuestion('What is Nakshatra?')">
+                        Explain Nakshatra
+                    </button>
+                    <button onclick="suggestQuestion('What is my birth chart?')">
+                        My Birth Chart
+                    </button>
+                </div>
+            </section>
+
+            <section class="chat-area" id="chatArea"></section>
+
+            <div class="input-area">
+                <div class="input-box">
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Ask AstroGuide anything..."
+                        onkeydown="if(event.key==='Enter') sendMessage()"
+                    >
+                    <button onclick="sendMessage()">➤</button>
+                </div>
+                <p>Astrology is based on traditional beliefs, not guaranteed predictions.</p>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

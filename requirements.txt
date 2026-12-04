@@ -1,0 +1,9 @@
+
+python-telegram-bot
+langchain
+langchain-groq
+python-dotenv
+geopy
+timezonefinder
+tzdata
+pysweph
